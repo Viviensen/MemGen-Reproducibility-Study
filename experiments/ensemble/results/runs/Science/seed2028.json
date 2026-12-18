@@ -1,0 +1,24 @@
+{
+  "dataset": "AmazonReviews2023-Industrial_and_Scientific",
+  "top_k": 10,
+  "n_predictions": 50,
+  "sasrec": {
+    "ndcg": 0.020939522654263822,
+    "recall": 0.03963910954202216
+  },
+  "tiger": {
+    "ndcg": 0.023722319198317417,
+    "recall": 0.04532705697754241
+  },
+  "fixed": {
+    "ndcg": 0.02563745417511354,
+    "recall": 0.048092576247916054,
+    "alpha": 0.4
+  },
+  "adaptive": {
+    "ndcg": 0.02548267251803396,
+    "recall": 0.04838678042561538,
+    "k": 5.0,
+    "tau": 0.2
+  }
+}

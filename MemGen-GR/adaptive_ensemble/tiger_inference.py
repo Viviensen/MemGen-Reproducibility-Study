@@ -66,6 +66,8 @@ def main():
     parser.add_argument('--sem_ids_path', type=str, default=None)
     parser.add_argument('--n_predictions', type=int, default=10,
                         help='Number of top predictions (beams) to save per sample (default: 10)')
+    parser.add_argument('--output_dir', type=str, default='outputs', help='Directory for the prediction CSV')
+    parser.add_argument('--cache_dir', type=str, default=None, help='Override cache_dir (processed data, semantic IDs)')
 
     args = parser.parse_args()
 
@@ -78,7 +80,7 @@ def main():
             args.category = extracted_info
 
     dataset_identifier = get_dataset_identifier(args.dataset, category=args.category, version=args.version)
-    output_path = f"outputs/tiger_predictions_with_scores_{args.split}_{dataset_identifier}.csv"
+    output_path = os.path.join(args.output_dir, f"tiger_predictions_with_scores_{args.split}_{dataset_identifier}.csv")
     if os.path.exists(output_path):
         print(f"[Skip] Output already exists: {output_path}")
         return
@@ -90,6 +92,8 @@ def main():
         config['version'] = args.version
     if args.sem_ids_path:
         config['sem_ids_path'] = args.sem_ids_path
+    if args.cache_dir:
+        config['cache_dir'] = args.cache_dir
 
     init_seed(config['rand_seed'], config['reproducibility'])
     config['accelerator'] = DummyAccelerator()

@@ -1,0 +1,24 @@
+{
+  "dataset": "AmazonReviews2023-Musical_Instruments",
+  "top_k": 10,
+  "n_predictions": 50,
+  "sasrec": {
+    "ndcg": 0.028910398026307293,
+    "recall": 0.05452741168892216
+  },
+  "tiger": {
+    "ndcg": 0.031044940280904685,
+    "recall": 0.058705757412211214
+  },
+  "fixed": {
+    "ndcg": 0.03416952018974257,
+    "recall": 0.0636327234109229,
+    "alpha": 0.4
+  },
+  "adaptive": {
+    "ndcg": 0.03382454676325883,
+    "recall": 0.0632671181601351,
+    "k": 9.0,
+    "tau": 0.1
+  }
+}

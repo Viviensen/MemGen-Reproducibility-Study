@@ -58,8 +58,9 @@ class SASRecConfidencePipeline(Pipeline):
     """
     Extract confidence scores from SASRec model
     """
-    def __init__(self, eval_set='test', category=None, version=None, n_predictions=10, *args, **kwargs):
+    def __init__(self, eval_set='test', category=None, version=None, n_predictions=10, output_dir='outputs', *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.output_dir = output_dir
         self.eval_set = eval_set
         self.category = category
         self.version = version
@@ -107,7 +108,7 @@ class SASRecConfidencePipeline(Pipeline):
         dataset_identifier = get_dataset_identifier(
             self.config['dataset'], category=self.category, version=self.version
         )
-        output_path = f'outputs/sasrec_predictions_with_scores_{self.eval_set}_{dataset_identifier}.csv'
+        output_path = os.path.join(self.output_dir, f'sasrec_predictions_with_scores_{self.eval_set}_{dataset_identifier}.csv')
 
         self.log("SASRec Confidence Extraction")
         self.log(f"Dataset: {self.config['dataset']}")
@@ -185,6 +186,7 @@ def parse_args():
                         help='Dataset version (for Yelp dataset). If not specified, will extract from checkpoint filename.')
     parser.add_argument('--n_predictions', type=int, default=10,
                         help='Number of top predictions to save per sample (default: 10)')
+    parser.add_argument('--output_dir', type=str, default='outputs', help='Directory for the prediction CSV')
 
     return parser.parse_known_args()
 
@@ -203,7 +205,7 @@ if __name__ == '__main__':
 
     # skip if output already exists (before loading model)
     dataset_identifier = get_dataset_identifier(args.dataset, category=args.category, version=args.version)
-    output_path = f'outputs/sasrec_predictions_with_scores_{args.eval}_{dataset_identifier}.csv'
+    output_path = os.path.join(args.output_dir, f'sasrec_predictions_with_scores_{args.eval}_{dataset_identifier}.csv')
     if os.path.exists(output_path):
         print(f"[Skip] Output already exists: {output_path}")
         sys.exit(0)
@@ -222,6 +224,7 @@ if __name__ == '__main__':
         eval_set=args.eval,
         category=args.category,
         version=args.version,
-        n_predictions=args.n_predictions
+        n_predictions=args.n_predictions,
+        output_dir=args.output_dir,
     )
     pipeline.run()

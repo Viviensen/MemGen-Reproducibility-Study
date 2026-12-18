@@ -35,8 +35,10 @@ class FineGrainedResultPipeline(Pipeline):
         # Setup inference results path
         dataset_id = get_dataset_id(self.config)
         if self.save_inference:
-            os.makedirs('logs/inference_results', exist_ok=True)
-            self.inference_file = f"logs/inference_results/{self.config['model']}_{dataset_id}_{self.eval_set}_inference_results.csv"
+            # --inference_file=<path> overrides the default location (e.g. one file per seed)
+            self.inference_file = self.config.get('inference_file') or \
+                f"logs/inference_results/{self.config['model']}_{dataset_id}_{self.eval_set}_inference_results.csv"
+            os.makedirs(os.path.dirname(self.inference_file) or '.', exist_ok=True)
 
         # Build reverse mapping for (Tokens -> ItemID)
         assert hasattr(self.tokenizer, 'item2tokens'), "Tokenizer must have item2tokens attribute"

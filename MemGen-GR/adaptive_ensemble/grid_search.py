@@ -5,6 +5,7 @@ and report its performance compared to the single models and the fixed ensemble.
 """
 
 import argparse
+import json
 import math
 import os
 from typing import Dict, List, Tuple, Iterable
@@ -158,6 +159,7 @@ def main() -> None:
     p.add_argument("--k_range", nargs=3, type=float, default=[1.0, 25.0, 4.0], help="Min, Max, Step for Steepness (k)")
     p.add_argument("--tau_range", nargs=3, type=float, default=[0.0, 0.5, 0.1], help="Min, Max, Step for Threshold (tau)")
     p.add_argument("--alpha_range", nargs=3, type=float, default=[0.0, 1.0, 0.1], help="Min, Max, Step for Fixed Alpha")
+    p.add_argument("--out_json", default=None, help="Optional path to also save the results as JSON")
     args = p.parse_args()
 
     ds_id = args.dataset_name
@@ -218,6 +220,16 @@ def main() -> None:
     print(f"  Test Metrics  : NDCG: {adaptive_test_res['ndcg']:.4f} | Recall: {adaptive_test_res['recall']:.4f}")
     print(f"  vs Best Single: {_pct_improve(adaptive_test_res['ndcg'], best_single_ndcg):+.2f}%")
     print(f"{'='*75}\n")
+
+    if args.out_json:
+        with open(args.out_json, "w") as f:
+            json.dump({
+                "dataset": ds_id, "top_k": args.top_k, "n_predictions": args.n_predictions,
+                "sasrec": sas_test_metrics, "tiger": tig_test_metrics,
+                "fixed": {**fixed_test_res, "alpha": best_alpha},
+                "adaptive": {**adaptive_test_res, "k": best_k, "tau": best_tau},
+            }, f, indent=2)
+        print(f"Saved results to {args.out_json}")
 
 
 if __name__ == "__main__":

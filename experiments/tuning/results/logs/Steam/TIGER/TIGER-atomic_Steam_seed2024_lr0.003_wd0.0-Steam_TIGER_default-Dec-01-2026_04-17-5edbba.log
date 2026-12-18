@@ -1,0 +1,202 @@
+Tue 01 Dec 2026 04:17:53 INFO  Device: cuda
+Tue 01 Dec 2026 04:17:55 INFO  [DATASET] Steam Dataset
+Tue 01 Dec 2026 04:17:55 INFO  [DATASET] Cache directory: /scratch-shared/scur0948/memgen/cache/Steam
+Tue 01 Dec 2026 04:17:55 INFO  [DATASET] Loading processed data from /scratch-shared/scur0948/memgen/cache/Steam/processed
+Tue 01 Dec 2026 04:17:56 INFO  [Dataset] Steam
+	Number of users: 47762
+	Number of items: 10972
+	Number of interactions: 599620
+	Average item sequence length: 12.55433189564926
+Tue 01 Dec 2026 04:17:57 INFO  [TOKENIZER] Using atomic semantic IDs (naive mode)
+Tue 01 Dec 2026 04:17:57 INFO  [TOKENIZER] Generated atomic semantic IDs for 10971 items
+Tue 01 Dec 2026 04:18:15 INFO  TIGER(
+  (t5): T5ForConditionalGeneration(
+    (shared): Embedding(10975, 128)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(10975, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(10975, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=128, out_features=10975, bias=False)
+  )
+)
+Tue 01 Dec 2026 04:18:15 INFO  #Embedding parameters: 1404800
+#Non-embedding parameters: 4459648
+#Total trainable parameters: 5864448
+
+Tue 01 Dec 2026 04:18:27 INFO  
+================================================================================
+Tue 01 Dec 2026 04:18:27 INFO  Fine-Grained Pattern Ratios
+Tue 01 Dec 2026 04:18:27 INFO  ================================================================================
+Tue 01 Dec 2026 04:18:27 INFO  
+      Hop1_substitutability Hop1_symmetry Hop1_transitivity Hop1_2nd-symmetry Hop1_uncategorized Hop2_substitutability Hop2_symmetry Hop2_transitivity Hop2_2nd-symmetry Hop2_uncategorized Hop3_substitutability Hop3_symmetry Hop3_transitivity Hop3_2nd-symmetry Hop3_uncategorized Hop4_substitutability Hop4_symmetry Hop4_transitivity Hop4_2nd-symmetry Hop4_uncategorized
+Valid                 0.00%         7.60%            48.60%            52.37%              0.00%                19.18%        13.61%             6.71%             3.97%              0.00%                11.16%         8.81%             1.37%             0.71%              0.00%                 5.30%         4.47%             0.34%             0.20%              0.00%
+Test                  0.00%         7.52%            51.00%            54.93%              0.00%                18.69%        12.72%             8.02%             5.24%              0.00%                11.93%         9.29%             1.61%             0.85%              0.00%                 7.11%         5.97%             0.53%             0.36%              0.00%
+Tue 01 Dec 2026 04:18:27 INFO  ================================================================================
+
+Tue 01 Dec 2026 04:19:48 INFO  [Epoch 1] Train Loss: 4.535031704038833
+Tue 01 Dec 2026 04:21:10 INFO  [Epoch 2] Train Loss: 3.7673063974867227
+Tue 01 Dec 2026 04:21:49 INFO  [Epoch 2] Val Results: OrderedDict([('ndcg@5', 0.06770823895931244), ('ndcg@10', 0.07782270014286041), ('recall@5', 0.08994786441326141), ('recall@10', 0.12139611691236496), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.17099325154618905), ('FG/generalization', 0.010596075336080334), ('FG/substitutability_2', 0.024804328629283404), ('FG/substitutability_3', 0.010030071706535713), ('FG/substitutability_4', 0.0016748767243072449), ('FG/symmetry_1', 0.026772792749383895), ('FG/symmetry_2', 0.02201367029590777), ('FG/symmetry_3', 0.009383943496972563), ('FG/symmetry_4', 0.0020627128899069497), ('FG/transitivity_1', 0.011896645480702774), ('FG/transitivity_2', 0.00432986391014556), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.01149029035945917), ('FG/2nd-symmetry_2', 0.0013890864667821963), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:21:52 INFO  [Epoch 2] Saved model checkpoint to /scratch-shared/scur0948/memgen/ckpt/TIGER-atomic_Steam_seed2024_lr0.003_wd0.0-Steam_TIGER_default-Dec-01-2026_04-17-5edbba.pth
+Tue 01 Dec 2026 04:23:14 INFO  [Epoch 3] Train Loss: 3.7239953409869955
+Tue 01 Dec 2026 04:24:35 INFO  [Epoch 4] Train Loss: 3.7321757450574444
+Tue 01 Dec 2026 04:25:14 INFO  [Epoch 4] Val Results: OrderedDict([('ndcg@5', 0.05185946077108383), ('ndcg@10', 0.06223364546895027), ('recall@5', 0.07279998064041138), ('recall@10', 0.10508573800325394), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.13236876596507957), ('FG/generalization', 0.011674783076950787), ('FG/substitutability_2', 0.027671217179844994), ('FG/substitutability_3', 0.010156412198203206), ('FG/substitutability_4', 0.002377606934238328), ('FG/symmetry_1', 0.029964882532646096), ('FG/symmetry_2', 0.024403303934955038), ('FG/symmetry_3', 0.009559329037602832), ('FG/symmetry_4', 0.002090091793066562), ('FG/transitivity_1', 0.013184040013167394), ('FG/transitivity_2', 0.004218359348257854), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.012665422765330987), ('FG/2nd-symmetry_2', 0.0014593051913673297), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:26:35 INFO  [Epoch 5] Train Loss: 3.739534038007761
+Tue 01 Dec 2026 04:27:56 INFO  [Epoch 6] Train Loss: 3.7554881511213267
+Tue 01 Dec 2026 04:28:36 INFO  [Epoch 6] Val Results: OrderedDict([('ndcg@5', 0.03529222309589386), ('ndcg@10', 0.047132447361946106), ('recall@5', 0.05420740693807602), ('recall@10', 0.09101568162441254), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.09810490708532914), ('FG/generalization', 0.010411843627005282), ('FG/substitutability_2', 0.024840491239030288), ('FG/substitutability_3', 0.00845549084683606), ('FG/substitutability_4', 0.0028394213189249454), ('FG/symmetry_1', 0.02647413312978437), ('FG/symmetry_2', 0.021998537343965976), ('FG/symmetry_3', 0.00827915525782182), ('FG/symmetry_4', 0.0020456147819855265), ('FG/transitivity_1', 0.01180576317211005), ('FG/transitivity_2', 0.0034150315294099167), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.011315337130054042), ('FG/2nd-symmetry_2', 0.0010370977356668008), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:29:57 INFO  [Epoch 7] Train Loss: 3.742704531214442
+Tue 01 Dec 2026 04:31:18 INFO  [Epoch 8] Train Loss: 3.7272982142711046
+Tue 01 Dec 2026 04:31:57 INFO  [Epoch 8] Val Results: OrderedDict([('ndcg@5', 0.04093577712774277), ('ndcg@10', 0.05319492891430855), ('recall@5', 0.06323150545358658), ('recall@10', 0.10133790969848633), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11131113100822776), ('FG/generalization', 0.011321026679151547), ('FG/substitutability_2', 0.02674966527710315), ('FG/substitutability_3', 0.010186540573986312), ('FG/substitutability_4', 0.0022928467381141873), ('FG/symmetry_1', 0.030546994355059105), ('FG/symmetry_2', 0.023351746682055873), ('FG/symmetry_3', 0.00868548444351354), ('FG/symmetry_4', 0.0020273022678498646), ('FG/transitivity_1', 0.012753236816883765), ('FG/transitivity_2', 0.0043172552874886985), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.012261792098092212), ('FG/2nd-symmetry_2', 0.0016773062529004993), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:33:19 INFO  [Epoch 9] Train Loss: 3.7136798094847334
+Tue 01 Dec 2026 04:34:40 INFO  [Epoch 10] Train Loss: 3.710136903114554
+Tue 01 Dec 2026 04:35:19 INFO  [Epoch 10] Val Results: OrderedDict([('ndcg@5', 0.04185380041599274), ('ndcg@10', 0.053579382598400116), ('recall@5', 0.06457151472568512), ('recall@10', 0.1010657250881195), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11181959232065315), ('FG/generalization', 0.011619600140791459), ('FG/substitutability_2', 0.027093012744812985), ('FG/substitutability_3', 0.010414785257402805), ('FG/substitutability_4', 0.0034426726018016046), ('FG/symmetry_1', 0.030899190050746022), ('FG/symmetry_2', 0.02394993469389502), ('FG/symmetry_3', 0.008405177325676352), ('FG/symmetry_4', 0.003455144317844246), ('FG/transitivity_1', 0.013171890052767718), ('FG/transitivity_2', 0.0038352201617812636), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.012589103701752287), ('FG/2nd-symmetry_2', 0.0016696848832818245), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:36:41 INFO  [Epoch 11] Train Loss: 3.706393922104036
+Tue 01 Dec 2026 04:38:02 INFO  [Epoch 12] Train Loss: 3.6959806450016366
+Tue 01 Dec 2026 04:38:41 INFO  [Epoch 12] Val Results: OrderedDict([('ndcg@5', 0.040078673511743546), ('ndcg@10', 0.052441228181123734), ('recall@5', 0.061849627643823624), ('recall@10', 0.10014446824789047), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.10984590276350822), ('FG/generalization', 0.011078695781395564), ('FG/substitutability_2', 0.026254444146390565), ('FG/substitutability_3', 0.009505328324158182), ('FG/substitutability_4', 0.002448283683641155), ('FG/symmetry_1', 0.030977971591229808), ('FG/symmetry_2', 0.022685736064836086), ('FG/symmetry_3', 0.007785981417382495), ('FG/symmetry_4', 0.0021067572713065917), ('FG/transitivity_1', 0.01253217276400656), ('FG/transitivity_2', 0.003848921244990729), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.012015967671070738), ('FG/2nd-symmetry_2', 0.0014216135774268016), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:40:02 INFO  [Epoch 13] Train Loss: 3.689175933783334
+Tue 01 Dec 2026 04:41:24 INFO  [Epoch 14] Train Loss: 3.67849409506686
+Tue 01 Dec 2026 04:42:02 INFO  [Epoch 14] Val Results: OrderedDict([('ndcg@5', 0.042472753673791885), ('ndcg@10', 0.053923606872558594), ('recall@5', 0.06553464382886887), ('recall@10', 0.10127510130405426), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11298870048321422), ('FG/generalization', 0.011364218384669913), ('FG/substitutability_2', 0.026637308136865042), ('FG/substitutability_3', 0.009813588055990087), ('FG/substitutability_4', 0.003701940096414136), ('FG/symmetry_1', 0.02958111569626014), ('FG/symmetry_2', 0.023375212169910935), ('FG/symmetry_3', 0.009035813421563654), ('FG/symmetry_4', 0.003294775184755643), ('FG/transitivity_1', 0.012823813129316743), ('FG/transitivity_2', 0.004175025154037618), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.012283835192633421), ('FG/2nd-symmetry_2', 0.0020103776058400446), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:43:24 INFO  [Epoch 15] Train Loss: 3.6697059911887298
+Tue 01 Dec 2026 04:44:38 INFO  [Epoch 16] Train Loss: 3.6638087080358055
+Tue 01 Dec 2026 04:45:16 INFO  [Epoch 16] Val Results: OrderedDict([('ndcg@5', 0.04317708685994148), ('ndcg@10', 0.0552586205303669), ('recall@5', 0.06532526761293411), ('recall@10', 0.10292916744947433), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11522737488341685), ('FG/generalization', 0.012054638060985102), ('FG/substitutability_2', 0.029120162389684453), ('FG/substitutability_3', 0.008941333360104909), ('FG/substitutability_4', 0.0028194870166627787), ('FG/symmetry_1', 0.03172276101963345), ('FG/symmetry_2', 0.025215731524057074), ('FG/symmetry_3', 0.008460316851317061), ('FG/symmetry_4', 0.004151718819359352), ('FG/transitivity_1', 0.013609447542060059), ('FG/transitivity_2', 0.00438133400823649), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.013066605070085233), ('FG/2nd-symmetry_2', 0.0016507836965472293), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:46:31 INFO  [Epoch 17] Train Loss: 3.65942853217839
+Tue 01 Dec 2026 04:47:47 INFO  [Epoch 18] Train Loss: 3.6541992575013764
+Tue 01 Dec 2026 04:48:25 INFO  [Epoch 18] Val Results: OrderedDict([('ndcg@5', 0.04289999604225159), ('ndcg@10', 0.0553600937128067), ('recall@5', 0.06503213942050934), ('recall@10', 0.10374573618173599), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11539454748873094), ('FG/generalization', 0.0121092946382609), ('FG/substitutability_2', 0.02887905405012801), ('FG/substitutability_3', 0.009629190722810599), ('FG/substitutability_4', 0.0031390247962220386), ('FG/symmetry_1', 0.03177092264782657), ('FG/symmetry_2', 0.02518463923596705), ('FG/symmetry_3', 0.008882566811751594), ('FG/symmetry_4', 0.003283421939044171), ('FG/transitivity_1', 0.013700224111535313), ('FG/transitivity_2', 0.004079627325143653), ('FG/transitivity_3', 0.0005463300489940527), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.013137398365329301), ('FG/2nd-symmetry_2', 0.0013176961679015517), ('FG/2nd-symmetry_3', 0.0010445958708038777), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:49:40 INFO  [Epoch 19] Train Loss: 3.6501781358788405
+Tue 01 Dec 2026 04:50:55 INFO  [Epoch 20] Train Loss: 3.6415604199844336
+Tue 01 Dec 2026 04:51:34 INFO  [Epoch 20] Val Results: OrderedDict([('ndcg@5', 0.04480918124318123), ('ndcg@10', 0.0572441890835762), ('recall@5', 0.06704214960336685), ('recall@10', 0.10588137060403824), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11948649034065423), ('FG/generalization', 0.012400840662193855), ('FG/substitutability_2', 0.029045798053647754), ('FG/substitutability_3', 0.010278620867048503), ('FG/substitutability_4', 0.004193017770179176), ('FG/symmetry_1', 0.03249785334438176), ('FG/symmetry_2', 0.02526899761088039), ('FG/symmetry_3', 0.009706152609230165), ('FG/symmetry_4', 0.0037346756827143844), ('FG/transitivity_1', 0.014113156810190373), ('FG/transitivity_2', 0.003690120462544323), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.013490287083236522), ('FG/2nd-symmetry_2', 0.0010588377430924896), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:52:48 INFO  [Epoch 21] Train Loss: 3.637434060962696
+Tue 01 Dec 2026 04:54:03 INFO  [Epoch 22] Train Loss: 3.6340844195275515
+Tue 01 Dec 2026 04:54:41 INFO  [Epoch 22] Val Results: OrderedDict([('ndcg@5', 0.043986912816762924), ('ndcg@10', 0.05632070451974869), ('recall@5', 0.06767027825117111), ('recall@10', 0.10606980323791504), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.11735272692900017), ('FG/generalization', 0.012339561547203398), ('FG/substitutability_2', 0.028900541771837717), ('FG/substitutability_3', 0.009952851496546023), ('FG/substitutability_4', 0.0039920489189653055), ('FG/symmetry_1', 0.032991370643278485), ('FG/symmetry_2', 0.02542654713899383), ('FG/symmetry_3', 0.00854410457854831), ('FG/symmetry_4', 0.0037907506315237585), ('FG/transitivity_1', 0.014038980474538196), ('FG/transitivity_2', 0.003600028199994854), ('FG/transitivity_3', 0.0005112474589991423), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.013402420138660718), ('FG/2nd-symmetry_2', 0.0013336163985817335), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0009523809807641166), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])
+Tue 01 Dec 2026 04:54:41 INFO  Early stopping at epoch 22
+Tue 01 Dec 2026 04:54:41 INFO  Best epoch: 2, Best val score: 0.07782270014286041
+Tue 01 Dec 2026 04:54:41 INFO  Logged evaluation results artifact: /home/scur0948/MemGen-Reproducibility-Study/MemGen-GR/reproduce_tuning/results/runs/TIGER-atomic/Steam/seed2024_lr0.003_wd0.0.csv.partial
+Tue 01 Dec 2026 04:54:44 INFO  Loaded best model checkpoint from /scratch-shared/scur0948/memgen/ckpt/TIGER-atomic_Steam_seed2024_lr0.003_wd0.0-Steam_TIGER_default-Dec-01-2026_04-17-5edbba.pth
+Tue 01 Dec 2026 04:55:21 INFO  Test Results: OrderedDict([('ndcg@5', 0.05307972431182861), ('ndcg@10', 0.061626873910427094), ('recall@5', 0.07242310792207718), ('recall@10', 0.09911853075027466), ('err@5', 0.0), ('err@10', 0.0), ('FG/memorization', 0.1490410285258053), ('FG/generalization', 0.009487888367435804), ('FG/substitutability_2', 0.023062024186230712), ('FG/substitutability_3', 0.009621648631361121), ('FG/substitutability_4', 0.004048230380048173), ('FG/symmetry_1', 0.025593096809358003), ('FG/symmetry_2', 0.022357520415474164), ('FG/symmetry_3', 0.008624072939936807), ('FG/symmetry_4', 0.003623357337872076), ('FG/transitivity_1', 0.011039460479133983), ('FG/transitivity_2', 0.0025115760437191), ('FG/transitivity_3', 0.0), ('FG/transitivity_4', 0.0), ('FG/2nd-symmetry_1', 0.010488182859530924), ('FG/2nd-symmetry_2', 0.001343656937535502), ('FG/2nd-symmetry_3', 0.0), ('FG/2nd-symmetry_4', 0.0), ('FG/uncategorized', 0.0), ('prediction_ratio/memorization', 0.0), ('prediction_ratio/generalization', 0.0), ('prediction_ratio/substitutability_2', 0.0), ('prediction_ratio/substitutability_3', 0.0), ('prediction_ratio/substitutability_4', 0.0), ('prediction_ratio/symmetry_1', 0.0), ('prediction_ratio/symmetry_2', 0.0), ('prediction_ratio/symmetry_3', 0.0), ('prediction_ratio/symmetry_4', 0.0), ('prediction_ratio/transitivity_1', 0.0), ('prediction_ratio/transitivity_2', 0.0), ('prediction_ratio/transitivity_3', 0.0), ('prediction_ratio/transitivity_4', 0.0), ('prediction_ratio/2nd-symmetry_1', 0.0), ('prediction_ratio/2nd-symmetry_2', 0.0), ('prediction_ratio/2nd-symmetry_3', 0.0), ('prediction_ratio/2nd-symmetry_4', 0.0), ('prediction_ratio/uncategorized', 1.0)])

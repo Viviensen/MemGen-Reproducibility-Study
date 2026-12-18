@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bulky or regenerable experiment files (see experiments/README.md):
+# SLURM output of every array task, task files of past submissions, symlinks to training
+# logs (rebuilt by the tuning report), output of the `reproduce.sh all` stage jobs, and
+# result files of runs that have not finished.
+experiments/*/results/slurm/
+experiments/*/results/tasks/
+experiments/tuning/results/final/*/logs/
+experiments/driver_logs/
+*.partial
+
+# LaTeX build files of paper/preview.tex
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf

@@ -1,0 +1,24 @@
+{
+  "dataset": "AmazonReviews2014-Sports_and_Outdoors",
+  "top_k": 10,
+  "n_predictions": 50,
+  "sasrec": {
+    "ndcg": 0.0242247888623675,
+    "recall": 0.04587336367211641
+  },
+  "tiger": {
+    "ndcg": 0.02261328479720187,
+    "recall": 0.042614753637844824
+  },
+  "fixed": {
+    "ndcg": 0.027808336320809774,
+    "recall": 0.05177257149278049,
+    "alpha": 0.5
+  },
+  "adaptive": {
+    "ndcg": 0.028427023519295592,
+    "recall": 0.05303668745435137,
+    "k": 5.0,
+    "tau": 0.0
+  }
+}

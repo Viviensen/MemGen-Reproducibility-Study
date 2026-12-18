@@ -1,0 +1,16 @@
+# Environment of the reproduction study (Python 3.10, CUDA 12.8 wheels):
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+
+# The original code's pinned packages (torch, transformers, datasets, accelerate, ...)
+-r MemGen-GR/requirements.txt
+
+# Imported by the original code but missing from its requirements
+sentence-transformers   # TIGER's item embeddings (sentence-t5-base)
+faiss-cpu               # residual / optimized product quantization of the semantic IDs
+kagglehub               # Yelp download
+pyyaml
+requests
+
+# Our experiment scripts and tests
+matplotlib
+pytest
