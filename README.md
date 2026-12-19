@@ -1,7 +1,6 @@
 # Revisiting Memorization and Generalization in Generative Recommendation: A Reproducibility Study
 
-Code for our reproducibility study of Ding et al., *How Well Does Generative Recommendation
-Generalize?* ([arXiv 2603.19809](https://arxiv.org/abs/2603.19809);
+Code for our reproducibility study of Ding et al., *On the Memorization and Generalization of Generative Recommendation* ([ACM DOI: 10.1145/3770855.3818148](https://doi.org/10.1145/3770855.3818148);
 [original code](https://github.com/Jamesding000/MemGen-GR)). We rerun their experiments over
 several seeds and extend them with model scaling, decoder-only TIGER, atomic item IDs and OPQ
 semantic IDs.
